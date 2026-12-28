@@ -6,7 +6,7 @@ Close every empty token account in a Solana wallet and get back the SOL locked i
 
 ## Why there's SOL to reclaim
 
-Every token a wallet has ever held gets its own token account, and each account holds a rent deposit (about 0.0015 SOL for an SPL Token account, a little more on Token-2022). Selling or sending away the last token leaves the account open and the deposit locked. Closing it sends the deposit back to you. Wallets that trade memecoins often have hundreds of these. More on how rent works: [Solana rent explained](https://solstack.xyz/blog/solana-rent-explained).
+Every token a wallet has ever held gets its own token account, and each account holds a rent deposit (for an SPL Token account, about 0.00075 SOL if it was opened since 9 December 2026 and up to about 0.002 SOL if it's older; a little more on Token-2022). Selling or sending away the last token leaves the account open and the deposit locked. Closing it sends the deposit back to you. Wallets that trade memecoins often have hundreds of these. More on how rent works: [Solana rent explained](https://solstack.xyz/blog/solana-rent-explained).
 
 ## What it does
 
@@ -47,7 +47,7 @@ node reclaim.mjs --cluster mainnet-beta --keypair ~/my-wallet.json --send
 
 ## Example
 
-A real devnet run:
+A real devnet run, closing two accounts that held about 0.0015 SOL each:
 
 ```text
 $ node reclaim.mjs --keypair a.json --send --priority-fee 1000
